@@ -3,12 +3,13 @@ from dotenv import load_dotenv
 from google import genai
 import argparse
 from google.genai import types
+from prompts import system_prompt
 
 
 
 
-def main():
-    print("Hello from agent!")
+#def main():
+   # print("Hello from agent!")
 
 
 load_dotenv()
@@ -27,7 +28,8 @@ args = parser.parse_args()
 messages = [types.Content(role="user", parts=[types.Part(text=args.user_prompt)])]
 
 response = client.models.generate_content(
-    model='gemini-2.5-flash', contents=messages
+    model='gemini-2.5-flash', contents=messages,
+    config=types.GenerateContentConfig(system_instruction=system_prompt)
 )
 if not response.usage_metadata:
     raise RuntimeError("Gemini API response appears to be malformed")
@@ -44,5 +46,5 @@ if args.verbose:
 print(response.text)
 
 
-if __name__ == "__main__":
-    main()
+#if __name__ == "__main__":
+ #   main()
